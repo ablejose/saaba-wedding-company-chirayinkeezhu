@@ -5,7 +5,7 @@ import { Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { copy, heroSlides, site, waLink } from "@/config/site";
-import { t } from "@/lib/copy";
+import business from "@/events/active.json";
 
 /** A new slide every 2s. Each one slides in from the right, so the show always moves forward. */
 const HERO_INTERVAL_MS = 6000;
@@ -127,7 +127,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto flex h-full max-w-shell flex-col items-center justify-center px-6 pt-16 text-center">
         <p className="eyebrow eyebrow-center" style={{ color: "rgba(255,255,255,0.85)" }}>
-          {t(copy.hero.eyebrow)}
+          {business.heroLocation}
         </p>
         <h1 className="mt-4 flex flex-col items-center">
           <span
