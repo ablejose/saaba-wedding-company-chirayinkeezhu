@@ -9,6 +9,7 @@
   "district": "Thiruvananthapuram",
   "heroLocation": "Trivandrum, Kerala",
   "region": "Kerala",
+  "serviceAreas": ["Kerala"],
   "postalCode": "695611",
   "geo": {
     "lat": 8.729448699999999,
@@ -27,12 +28,27 @@
     "gallery/01.webp",
     "gallery/02.webp",
     "gallery/03.webp",
-    "gallery/04.webp"
+    "gallery/04.webp",
+    {
+      "src": "gallery/partykings-lavender.webp",
+      "alt": "Lavender reception stage with lit arches and a blush sofa",
+      "caption": "Stage inspiration · PartyKings"
+    },
+    {
+      "src": "gallery/partykings-floral.webp",
+      "alt": "Ivory wedding stage with a red and white floral canopy",
+      "caption": "Stage inspiration · PartyKings"
+    },
+    {
+      "src": "gallery/partykings-mandap.webp",
+      "alt": "Traditional wedding mandap with blue draping, flowers and warm gold lighting",
+      "caption": "Stage inspiration · PartyKings"
+    }
   ],
   "url": "https://saaba-wedding-company-chirayinkeezh.vercel.app",
   "headline": "A warm welcome. A memorable celebration.",
   "tagline": "Good food. Beautiful celebrations.",
-  "aboutBody": "Saaba Wedding Company brings catering and event arrangements together in Chirayinkeezhu. From colourful welcome drinks and generous buffets to floral stages and attentive service, we help shape the details around your occasion. Tell us about your date, venue and guests, and let’s plan your celebration.",
+  "aboutBody": "Based in Chirayinkeezhu, Saaba Wedding Company provides catering and event arrangements across Kerala. From colourful welcome drinks and generous buffets to floral stages and attentive service, we help shape the details around your occasion. Tell us about your date, venue and guests, and let’s plan your celebration.",
   "media": {
     "heroSlides": [
       {
@@ -64,17 +80,6 @@
         "alt": "Saaba staff pouring colourful welcome drinks into glasses"
       },
       {
-        "id": "food",
-        "eyebrow": "From our kitchen",
-        "title": "A generous feast.",
-        "accent": "Made to be shared.",
-        "body": "Fresh parotta, fragrant biriyani and a plate worth gathering around. We bring the food and the serving together for your celebration.",
-        "note": "Choose the dishes your guests will enjoy.",
-        "src": "video/food.mp4",
-        "poster": "video/food.webp",
-        "alt": "Parotta and biriyani being portioned at a Saaba catering counter"
-      },
-      {
         "id": "service",
         "eyebrow": "At your service",
         "title": "Beautifully arranged.",
@@ -97,6 +102,7 @@
         "alt": "White floral wedding canopy and green sofa overlooking the sea"
       }
     ],
-    "logoMark": "brand/logo.png"
+    "logoMark": "brand/logo-dark.svg",
+    "logoMarkOnLight": "brand/logo-light.svg"
   }
 }

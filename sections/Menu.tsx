@@ -10,6 +10,11 @@ import styles from "./SaabaMenu.module.css";
 const occasionIcons = [Utensils, Leaf, DoorOpen, Wine, CakeSlice];
 const courseIcons = [GlassWater, Soup, CookingPot, Leaf, CakeSlice];
 type CourseId = (typeof saabaCourses)[number]["id"];
+const menuCourses = saabaCourses.map(course => ({
+  id: course.id,
+  title: course.title,
+  items: course.groups.flatMap(group => [...group.items]),
+}));
 
 export default function Menu() {
   const [packageIndex, setPackageIndex] = useState(0);
@@ -21,9 +26,9 @@ export default function Menu() {
   const activePackage = saabaPackages[packageIndex];
   const selected = drafts[packageIndex] ?? activePackage.items;
   const selectedSet = new Set<string>(selected);
-  const courses = saabaCourses.map(course => ({
+  const courses = menuCourses.map(course => ({
     ...course,
-    selectedItems: course.groups.flatMap(group => group.items.filter(item => selectedSet.has(item))),
+    selectedItems: course.items.filter(item => selectedSet.has(item)),
   }));
   const message = [
     "Hello Saaba, I'd like a catering quote.",
@@ -100,19 +105,14 @@ export default function Menu() {
                           ))}
                         </ul>
                       )}
-                      {course.groups.map(group => (
-                        <details key={group.title} className={styles.foodGroup}>
-                          <summary>{group.title}<ChevronDown size={15} aria-hidden="true"/></summary>
-                          <div className={styles.dishes}>
-                            {group.items.map(item => (
-                              <label className={styles.dish} key={item}>
-                                <input type="checkbox" checked={selectedSet.has(item)} onChange={() => toggle(item)}/>
-                                <span>{item}</span>
-                              </label>
-                            ))}
-                          </div>
-                        </details>
-                      ))}
+                      <div className={styles.dishes} role="group" aria-label={course.title}>
+                        {course.items.map(item => (
+                          <label className={styles.dish} key={item}>
+                            <input type="checkbox" checked={selectedSet.has(item)} onChange={() => toggle(item)}/>
+                            <span>{item}</span>
+                          </label>
+                        ))}
+                      </div>
                     </>}
                   </div>
                 </div>

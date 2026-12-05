@@ -2,7 +2,7 @@
 import { event } from "@/event.config";
 import { templateCopy } from "@/config/template";
 import { t } from "@/lib/copy";
-import { brandAssets, site } from "@/config/site";
+import { brandAssets, logoMark, site } from "@/config/site";
 import { services } from "@/config/services";
 
 const s = templateCopy.seo;
@@ -28,7 +28,7 @@ export const jsonLd = {
   description: seo.description,
   slogan: site.tagline,
   image: [`${site.url}${brandAssets.ogImage}`, `${site.url}${brandAssets.heroPoster}`],
-  logo: `${site.url}${brandAssets.dir}/android-chrome-512x512.png`,
+  logo: new URL(logoMark ?? `${brandAssets.dir}/android-chrome-512x512.png`, site.url).href,
   url: site.url,
   telephone: site.phone,
   priceRange: s.priceRange,
@@ -47,7 +47,7 @@ export const jsonLd = {
     ? { "@type": "GeoCoordinates", latitude: event.location.geo.lat, longitude: event.location.geo.lng }
     : undefined,
   hasMap: site.mapsLink,
-  areaServed: site.serviceAreas.map((a) => ({ "@type": "City", name: a })),
+  areaServed: site.serviceAreas.map((a) => ({ "@type": a === event.location.region ? "State" : "City", name: a })),
   sameAs: [event.web.instagram, event.web.facebook, event.web.youtube].filter(Boolean),
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",

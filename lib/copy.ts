@@ -18,6 +18,9 @@ const tokens: Record<string, string> = {
   phone: event.contact.phone,
   hours: event.location.hours,
   areas: event.location.serviceAreas.join(" · "),
+  serving: event.location.serviceAreas.includes(event.location.region)
+    ? `Serving all of ${event.location.region}`
+    : `Serving ${event.location.city} & ${event.location.district}`,
   rating: event.reputation.rating.toFixed(1),
   reviews: String(event.reputation.reviews),
 };

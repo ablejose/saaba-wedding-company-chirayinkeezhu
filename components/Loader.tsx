@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { logoMark, site } from "@/config/site";
+import { logoMarkOnLight, site } from "@/config/site";
 
 export default function Loader(){
   const [phase,setPhase]=useState<'visible'|'fading'|'done'>('visible');
@@ -15,6 +15,6 @@ export default function Loader(){
   },[]);
   if(phase==='done') return null;
   return <div role="status" aria-label={`${site.fullName} loading`} className={'saaba-loader '+(phase==='fading'?'saaba-loader-fading':'')}>
-    {logoMark && <img src={logoMark} alt="" aria-hidden width="240" height="240" fetchPriority="high"/>}
+    {logoMarkOnLight && <img src={logoMarkOnLight} alt="" aria-hidden width="240" height="240" fetchPriority="high"/>}
   </div>;
 }

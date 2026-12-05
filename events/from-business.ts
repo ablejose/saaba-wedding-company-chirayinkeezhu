@@ -1,4 +1,4 @@
-import type { EventConfig, MenuPreset } from "@/config/event-schema";
+import type { EventConfig, GalleryEntry, MenuPreset } from "@/config/event-schema";
 import { templateMenu, templateMenuPresets } from "@/config/template";
 
 /**
@@ -25,6 +25,7 @@ export interface BusinessInput {
   city: string;
   district?: string;
   region?: string;
+  serviceAreas?: string[];
   postalCode?: string;
   geo?: { lat: number; lng: number };
   mapsLink: string;
@@ -46,7 +47,7 @@ export interface BusinessInput {
   reviews?: { name: string; rating: number; quote: string }[];
 
   /** Their own photos, relative to /events/<slug>/ — e.g. "gallery/01.jpg". */
-  gallery: string[];
+  gallery: GalleryEntry[];
   headline?: string;
   tagline?: string;
   aboutBody?: string;
@@ -113,7 +114,7 @@ export function fromBusiness(b: BusinessInput): EventConfig {
       street: b.street || b.area || b.city,
       postalCode: b.postalCode || "",
       country: "IN",
-      serviceAreas: uniq([b.city, b.area, district]),
+      serviceAreas: uniq(b.serviceAreas ?? [b.city, b.area, district]),
       geo: b.geo,
       mapsLink: b.mapsLink,
       mapEmbed,
@@ -132,7 +133,7 @@ export function fromBusiness(b: BusinessInput): EventConfig {
       brandDir: STOCK.brandDir,
       about: STOCK.about,
       ...b.media,
-      gallery: b.gallery.map((src, i) => ({ src, alt: `${b.name} — event photo ${i + 1}` })),
+      gallery: b.gallery,
     },
     reviews: (b.reviews ?? []).map((r) => ({ ...r, source: "Google review" })),
     seo: { keywords: uniq([b.name, b.shortName, `${b.shortName || b.name} ${b.city}`]) },

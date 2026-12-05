@@ -75,6 +75,7 @@ export const heroSlides = (event.media.heroSlides ?? TEMPLATE_HERO_SLIDES).map(s
 
 /** Optional transparent brand mark for the loader + header. */
 export const logoMark = event.media.logoMark ? asset(event.media.logoMark) : undefined;
+export const logoMarkOnLight = event.media.logoMarkOnLight ? asset(event.media.logoMarkOnLight) : logoMark;
 
 export const DEFAULT_WA_MESSAGE = t(templateCopy.cta.waMessage);
 

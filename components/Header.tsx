@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X, Phone } from "lucide-react";
-import { site, navLinks, telLink, waLink, copy, logoMark } from "@/config/site";
+import { site, navLinks, telLink, waLink, copy, logoMark, logoMarkOnLight } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -73,7 +73,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-shell items-center justify-between px-5 py-2 md:px-8">
         <Link href="/" className="flex items-center gap-3 leading-none" aria-label={`${site.fullName} home`}>
           {logoMark ? (
-            <img src={logoMark} alt={site.fullName} width="80" height="80" className="saaba-nav-logo" />
+            <img src={solid ? logoMarkOnLight : logoMark} alt={site.fullName} width="80" height="80" className="saaba-nav-logo" />
           ) : <span className="font-display text-2xl">{site.name}</span>}
         </Link>
 

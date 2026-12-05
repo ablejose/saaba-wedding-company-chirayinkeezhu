@@ -79,8 +79,7 @@
   text-align: left;
 }
 .picked span { font-size: 1rem; line-height: 1; }
-.foodGroup { border-top: 1px solid #efe4ce; }
-.foodGroup summary, .review summary {
+.review summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -91,9 +90,10 @@
   font-weight: 650;
   cursor: pointer;
 }
-.foodGroup summary::-webkit-details-marker, .review summary::-webkit-details-marker { display: none; }
-.foodGroup[open] summary svg, .review[open] summary svg { transform: rotate(180deg); }
-.dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding-bottom: 12px; }
+.review summary::-webkit-details-marker { display: none; }
+.review[open] summary svg { transform: rotate(180deg); }
+.dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding: 10px 0 2px; }
+.picked + .dishes { border-top: 1px solid #efe4ce; }
 .dish {
   display: flex;
   align-items: center;
